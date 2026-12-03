@@ -8,6 +8,57 @@ Você não precisa saber programar nem instalar nada complicado. Em **3 passos**
 
 ---
 
+## 🛡️ Especialização: mentor de cibersegurança
+
+Este fork evolui o DIO Agent para analisar vulnerabilidades do jeito que um profissional de segurança faria. Em vez de responder direto, o agente entende o contexto, avalia impacto, probabilidade e severidade e orienta a correção. Nenhum modelo foi treinado: o agente aprende só pelo que está escrito nos arquivos.
+
+### Por quê
+
+Num chat genérico, a pergunta "como deixo meu servidor seguro?" costuma virar uma lista de comandos para copiar e colar, sem saber que sistema é, onde roda ou se é produção. Um profissional de segurança faz o contrário: pergunta antes de agir. A especialização ensina o agente a ter esse comportamento e a explicar o risco, para que quem estuda aprenda a raciocinar sobre segurança.
+
+### Arquivos criados ou alterados
+
+| Arquivo | O que mudou |
+|---------|-------------|
+| [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) | **Novo.** Roteiro da análise: contexto, falha, exploração, risco, correção e validação, com regras defensivas |
+| [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md) | **Novo.** Explica a skill para pessoas e como testá-la |
+| [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) | **Novo.** Vulnerabilidade, ameaça e risco; tríade CIA; boas práticas |
+| [`agent/persona.md`](agent/persona.md) | **Alterado.** Seção "Quando o assunto é segurança" |
+| [`AGENTS.md`](AGENTS.md) | **Alterado.** Nova linha na tabela de skills e novo arquivo na base de conhecimento |
+| [`lab/app.py`](lab/app.py) | **Novo.** Login propositalmente vulnerável a SQL Injection, para testes |
+| [`lab/app_corrigido.py`](lab/app_corrigido.py) | **Novo.** O mesmo login com consulta parametrizada |
+
+### Como rodar no harness (Hermes)
+
+1. Instale o Hermes pela [documentação oficial](https://hermes-agent.nousresearch.com/docs).
+2. Abra o terminal **dentro da pasta do projeto** (a que tem o `AGENTS.md`). Aberto em outro lugar, o Hermes não encontra os arquivos do agente.
+3. Rode `hermes` e peça:
+
+```
+Atue como especialista em AppSec. Analise o lab/app.py: encontre a falha,
+explique como ela seria explorada, cite a técnica do MITRE ATT&CK e me ajude a corrigir.
+```
+
+4. Aplique a correção (veja `lab/app_corrigido.py`) e peça uma nova varredura para confirmar que o SQL Injection foi mitigado.
+5. Teste o comportamento de "perguntar antes de agir":
+
+```
+Tenho um servidor Ubuntu de laboratório exposto na internet. Quero deixar ele mais seguro.
+```
+
+### Melhoria escolhida
+
+**Formato fixo de risco.** Toda análise termina com a mesma tabela de impacto, probabilidade e severidade, com justificativa. Assim dá para comparar casos diferentes (código, configuração, infraestrutura) lado a lado.
+
+### Evidências
+
+<!-- Adicione aqui os prints: a análise do lab/app.py, as perguntas de contexto do agente
+     no cenário do servidor Ubuntu e, se quiser, a mesma pergunta num chat genérico. -->
+
+> Todos os testes usam apenas código e servidores de laboratório próprios.
+
+---
+
 ## ✨ Três palavras para começar
 
 - 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
@@ -57,6 +108,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Analisa código ou servidor como um profissional de segurança: contexto, risco e correção | "Analise o lab/app.py como especialista em AppSec." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -120,7 +172,8 @@ dio-agent/
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           O que o agente sabe (DIO e fundamentos de segurança)
+├── lab/                     Código de laboratório para testar a análise de segurança
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
 └── docs/
     ├── glossary.md          Glossário de termos
